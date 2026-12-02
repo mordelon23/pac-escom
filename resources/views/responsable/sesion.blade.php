@@ -1,7 +1,7 @@
 @extends('layouts.app', ['titulo' => 'Sesión de asistencia'])
 @section('contenido')
 @php($estado = $sesion->estado->value)
-<a href="{{ route('responsable.inicio') }}" class="text-sm font-medium text-guinda-700 hover:underline">← Mis grupos</a>
+<a href="{{ route('responsable.inicio') }}" class="text-sm font-medium text-escom-700 hover:underline">← Mis grupos</a>
 <div class="mt-2 flex flex-wrap items-start justify-between gap-4">
     <div>
         <span @class(['chip', 'bg-green-100 text-green-800' => $estado === 'ABIERTA', 'bg-amber-100 text-amber-900' => $estado === 'CONTINGENCIA', 'bg-gray-200 text-gray-700' => $estado === 'CERRADA'])>
@@ -31,13 +31,13 @@
             <canvas data-qr class="mt-4 max-w-full rounded-lg" aria-label="Código QR de asistencia" role="img"></canvas>
             <div class="mt-4 w-full max-w-sm">
                 <div class="flex justify-between text-sm text-gray-600"><span>El código cambia en</span><span><strong data-cuenta>30</strong> s</span></div>
-                <div class="mt-1 h-2 overflow-hidden rounded-full bg-gray-100"><div data-barra class="h-full rounded-full bg-guinda-600 transition-all duration-1000" style="width:100%"></div></div>
+                <div class="mt-1 h-2 overflow-hidden rounded-full bg-gray-100"><div data-barra class="h-full rounded-full bg-escom-600 transition-all duration-1000" style="width:100%"></div></div>
             </div>
             <p data-aviso hidden class="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">No hay conexión con el servidor. Si persiste, activa el modo contingencia.</p>
         </section>
         <aside class="tarjeta h-fit p-5">
             <h2 class="text-sm font-medium text-gray-600">Asistentes registrados</h2>
-            <p class="mt-1 text-4xl font-bold text-guinda-800" data-asistentes aria-live="polite">{{ $sesion->asistencias->count() }}</p>
+            <p class="mt-1 text-4xl font-bold text-escom-800" data-asistentes aria-live="polite">{{ $sesion->asistencias->count() }}</p>
             <h3 class="mt-5 text-xs font-semibold uppercase tracking-wide text-gray-500">Últimos registros</h3>
             <ul data-ultimos class="mt-2 divide-y divide-gray-100 text-sm"></ul>
         </aside>

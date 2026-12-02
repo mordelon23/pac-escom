@@ -29,7 +29,7 @@ export function iniciar(raiz) {
             if (d.url !== urlActual) {
                 urlActual = d.url;
                 await QRCode.toCanvas(lienzo, d.url, { width: Math.min(420, raiz.clientWidth - 32), margin: 1, errorCorrectionLevel: 'M',
-                    color: { dark: '#3d0f27', light: '#ffffff' } });
+                    color: { dark: '#003a57', light: '#ffffff' } });
             }
             ventana = d.ventana ?? ventana;
             segundos = d.segundos;

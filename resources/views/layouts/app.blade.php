@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $titulo ?? 'Inicio' }} · PAC ESCOM</title>
-    <meta name="theme-color" content="#6C1D45">
+    <meta name="theme-color" content="#006699">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -28,7 +28,7 @@
 @endphp
 <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Saltar al contenido</a>
 
-<header class="sticky top-0 z-40 bg-guinda-700 text-white shadow">
+<header class="sticky top-0 z-40 bg-escom-700 text-white shadow">
     <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
         <a href="{{ url('/') }}" class="flex items-center gap-2 font-bold tracking-tight">
             <span class="grid h-8 w-8 place-items-center rounded-lg bg-white/15 text-sm">PAC</span>
@@ -85,7 +85,7 @@
 
 <footer class="mx-auto max-w-6xl px-4 pb-8 pt-4 text-xs text-gray-500">
     Portal de Actividades Culturales · Escuela Superior de Cómputo · IPN ·
-    <a href="{{ route('aviso-privacidad') }}" class="underline hover:text-guinda-700">Aviso de privacidad</a>
+    <a href="{{ route('aviso-privacidad') }}" class="underline hover:text-escom-700">Aviso de privacidad</a>
 </footer>
 </body>
 </html>

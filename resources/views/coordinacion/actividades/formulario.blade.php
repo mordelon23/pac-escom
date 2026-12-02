@@ -1,6 +1,6 @@
 @extends('layouts.app', ['titulo' => $actividad->exists ? 'Editar actividad' : 'Nueva actividad'])
 @section('contenido')
-<a href="{{ $actividad->exists ? route('coordinacion.actividades.show', $actividad) : route('coordinacion.actividades.index') }}" class="text-sm font-medium text-guinda-700 hover:underline">← Volver</a>
+<a href="{{ $actividad->exists ? route('coordinacion.actividades.show', $actividad) : route('coordinacion.actividades.index') }}" class="text-sm font-medium text-escom-700 hover:underline">← Volver</a>
 <h1 class="mt-2 text-2xl font-bold sm:text-3xl">{{ $actividad->exists ? 'Editar actividad' : 'Nueva actividad' }}</h1>
 @if ($errors->any())
     <div role="alert" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">Revise los campos marcados.</div>
@@ -80,7 +80,7 @@
                     @php($activo = old("dias.{$d->value}.activo", $h ? 1 : 0))
                     <div class="grid grid-cols-[8rem_1fr_1fr] items-center gap-3 py-3">
                         <label class="flex items-center gap-2 font-medium">
-                            <input type="checkbox" name="dias[{{ $d->value }}][activo]" value="1" class="h-4 w-4 accent-guinda-700" @checked($activo)
+                            <input type="checkbox" name="dias[{{ $d->value }}][activo]" value="1" class="h-4 w-4 accent-escom-700" @checked($activo)
                                    data-activa-horas>
                             {{ $d->etiqueta() }}
                         </label>
@@ -102,7 +102,7 @@
                 <img src="{{ $actividad->urlImagen() }}" alt="Imagen actual" class="mt-3 aspect-[16/9] w-full rounded-lg object-cover">
             @endif
             <label for="imagen" class="etiqueta mt-3">{{ $actividad->exists ? 'Reemplazar imagen (opcional)' : 'Imagen' }}</label>
-            <input id="imagen" name="imagen" type="file" accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-guinda-100 file:px-3 file:py-2 file:font-semibold file:text-guinda-800">
+            <input id="imagen" name="imagen" type="file" accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-escom-100 file:px-3 file:py-2 file:font-semibold file:text-escom-800">
             <p class="mt-1 text-xs text-gray-500">JPG, PNG o WebP, máximo 2 MB (RB11).</p>
             @error('imagen')<p class="error">{{ $message }}</p>@enderror
         </section>

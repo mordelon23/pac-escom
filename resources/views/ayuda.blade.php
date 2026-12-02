@@ -54,7 +54,7 @@
     <nav aria-label="Secciones de ayuda" class="hidden lg:block">
         <ul class="sticky top-24 space-y-1 text-sm">
             @foreach ($secciones as $s)
-                <li><a href="#{{ $s }}" class="block rounded-lg px-3 py-2 hover:bg-guinda-50">{{ $preguntas[$s][0] }}</a></li>
+                <li><a href="#{{ $s }}" class="block rounded-lg px-3 py-2 hover:bg-escom-50">{{ $preguntas[$s][0] }}</a></li>
             @endforeach
         </ul>
     </nav>
@@ -67,7 +67,7 @@
                         <details class="group p-4">
                             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
                                 {{ $pregunta }}
-                                <span class="text-guinda-700 transition group-open:rotate-45" aria-hidden="true">+</span>
+                                <span class="text-escom-700 transition group-open:rotate-45" aria-hidden="true">+</span>
                             </summary>
                             <p class="mt-2 text-sm leading-relaxed text-gray-700">{!! $respuesta !!}</p>
                         </details>

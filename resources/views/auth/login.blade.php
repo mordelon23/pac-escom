@@ -16,22 +16,22 @@
         <div class="flex items-center justify-between">
             <label for="password" class="etiqueta">Contraseña</label>
             <a href="{{ route('password.request') }}" @class(['text-sm font-medium hover:underline',
-               'text-guinda-700' => ! session('sugerir_restablecer'),
-               'rounded bg-guinda-100 px-2 py-0.5 font-semibold text-guinda-800' => session('sugerir_restablecer')])>¿Olvidaste tu contraseña?</a>
+               'text-escom-700' => ! session('sugerir_restablecer'),
+               'rounded bg-escom-100 px-2 py-0.5 font-semibold text-escom-800' => session('sugerir_restablecer')])>¿Olvidaste tu contraseña?</a>
         </div>
         <input id="password" name="password" type="password" class="campo" autocomplete="current-password" required>
     </div>
     @if (session('sugerir_restablecer'))
-        <p class="rounded-lg bg-guinda-50 px-3 py-2 text-sm text-guinda-900">Llevas varios intentos fallidos. Si no recuerdas tu contraseña, puedes restablecerla.</p>
+        <p class="rounded-lg bg-escom-50 px-3 py-2 text-sm text-escom-900">Llevas varios intentos fallidos. Si no recuerdas tu contraseña, puedes restablecerla.</p>
     @endif
     <label class="flex items-center gap-2 text-sm text-gray-700">
-        <input type="checkbox" name="recordar" class="h-4 w-4 rounded border-gray-300 accent-guinda-700"> Mantener la sesión iniciada
+        <input type="checkbox" name="recordar" class="h-4 w-4 rounded border-gray-300 accent-escom-700"> Mantener la sesión iniciada
     </label>
     <button type="submit" class="btn-primario w-full">Entrar</button>
 </form>
 
 <p class="mt-8 text-center text-sm text-gray-600">¿Eres alumno y no tienes cuenta?
-    <a href="{{ route('registro') }}" class="font-semibold text-guinda-700 hover:underline">Regístrate</a></p>
+    <a href="{{ route('registro') }}" class="font-semibold text-escom-700 hover:underline">Regístrate</a></p>
 
 @if (app()->environment('local') || config('pac.datos_demo'))
 <details class="mt-8 rounded-lg border border-dashed border-gray-300 p-4 text-sm text-gray-600">

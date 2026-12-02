@@ -1,6 +1,6 @@
 @extends('layouts.app', ['titulo' => 'Lista de asistencia'])
 @section('contenido')
-<a href="{{ url()->previous() !== url()->current() ? url()->previous() : route('responsable.inicio') }}" class="text-sm text-guinda-700 hover:underline">← Volver</a>
+<a href="{{ url()->previous() !== url()->current() ? url()->previous() : route('responsable.inicio') }}" class="text-sm text-escom-700 hover:underline">← Volver</a>
 <div class="mt-2 flex flex-wrap items-end justify-between gap-3">
     <div>
         <h1 class="text-2xl font-bold sm:text-3xl">Lista de asistencia</h1>

@@ -31,7 +31,7 @@ class EficienciaTest extends TestCase
         $resp = Usuario::where('correo', 'chernandez@ipn.mx')->firstOrFail();
         $coord = Usuario::where('correo', 'coordinacion@ipn.mx')->firstOrFail();
         $a = Actividad::firstOrFail();
-        $s = SesionAsistencia::firstOrFail();
+        $s = SesionAsistencia::where('abierta_por', $resp->id)->orderBy('id')->firstOrFail();
         $mes = now()->subMonth()->toDateString();
 
         $pantallas = [

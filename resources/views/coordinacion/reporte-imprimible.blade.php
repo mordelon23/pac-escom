@@ -4,9 +4,9 @@
 @vite(['resources/js/app.js'])
 <style>
     body { font-family: Arial, sans-serif; color: #111; margin: 32px; font-size: 12px; }
-    h1 { color: #6C1D45; font-size: 20px; margin: 0; } .sub { color: #555; margin: 4px 0 18px; }
-    table { width: 100%; border-collapse: collapse; } th { background: #6C1D45; color: #fff; text-align: left; }
-    th, td { padding: 6px 8px; border-bottom: 1px solid #ddd; } tfoot td { font-weight: bold; border-top: 2px solid #6C1D45; }
+    h1 { color: #006699; font-size: 20px; margin: 0; } .sub { color: #555; margin: 4px 0 18px; }
+    table { width: 100%; border-collapse: collapse; } th { background: #006699; color: #fff; text-align: left; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid #ddd; } tfoot td { font-weight: bold; border-top: 2px solid #006699; }
     .nota { margin-top: 12px; color: #555; font-size: 11px; } @media print { .no-imprimir { display: none; } body { margin: 0; } }
 </style></head>
 <body>

@@ -7,7 +7,7 @@ use ZipArchive;
 
 /**
  * Generador mínimo de hojas de cálculo .xlsx (Office Open XML, ISO/IEC 29500) sin dependencias externas.
- * Produce un libro con una hoja: título, subtítulo, encabezados en negritas con fondo guinda,
+ * Produce un libro con una hoja: título, subtítulo, encabezados en negritas con fondo azul ESCOM,
  * números como números (Excel puede sumarlos y graficarlos) y una fila de totales opcional.
  */
 class HojaXlsx
@@ -121,11 +121,11 @@ class HojaXlsx
     private static function estilos(): string
     {
         return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-            .'<fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><color rgb="FF6C1D45"/><name val="Calibri"/></font>'
+            .'<fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><color rgb="FF006699"/><name val="Calibri"/></font>'
             .'<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
             .'<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
-            .'<fill><patternFill patternType="solid"><fgColor rgb="FF6C1D45"/><bgColor indexed="64"/></patternFill></fill></fills>'
-            .'<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top style="medium"><color rgb="FF6C1D45"/></top><bottom/><diagonal/></border></borders>'
+            .'<fill><patternFill patternType="solid"><fgColor rgb="FF006699"/><bgColor indexed="64"/></patternFill></fill></fills>'
+            .'<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top style="medium"><color rgb="FF006699"/></top><bottom/><diagonal/></border></borders>'
             .'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
             .'<cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
             .'<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>'

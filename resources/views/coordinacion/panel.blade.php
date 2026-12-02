@@ -13,7 +13,7 @@
                ['Sesiones realizadas', $kpi['sesiones']], ['Asistencias', $kpi['asistencias']], ['Publicaciones por moderar', $kpi['pendientes']]] as [$t, $v])
         <div class="tarjeta p-4">
             <dt class="text-xs font-medium text-gray-500">{{ $t }}</dt>
-            <dd class="mt-1 text-2xl font-bold text-guinda-800">{{ number_format($v) }}</dd>
+            <dd class="mt-1 text-2xl font-bold text-escom-800">{{ number_format($v) }}</dd>
         </div>
     @endforeach
 </dl>
@@ -26,7 +26,7 @@
             @forelse ($porCategoria as $c)
                 <li>
                     <div class="flex justify-between text-sm"><span>{{ $c->nombre }}</span><span class="font-semibold">{{ $c->total }}</span></div>
-                    <div class="mt-1 h-2 rounded-full bg-gray-100"><div class="h-2 rounded-full bg-guinda-600" style="width: {{ round($c->total * 100 / $max) }}%"></div></div>
+                    <div class="mt-1 h-2 rounded-full bg-gray-100"><div class="h-2 rounded-full bg-escom-600" style="width: {{ round($c->total * 100 / $max) }}%"></div></div>
                 </li>
             @empty
                 <li class="text-sm text-gray-600">Aún no hay inscripciones.</li>
@@ -40,7 +40,7 @@
         <ul class="mt-2 divide-y divide-gray-100">
             @forelse ($casiLlenas as $a)
                 <li class="flex items-center justify-between py-2 text-sm">
-                    <a href="{{ route('coordinacion.actividades.show', $a) }}" class="font-medium hover:text-guinda-700">{{ $a->titulo }}</a>
+                    <a href="{{ route('coordinacion.actividades.show', $a) }}" class="font-medium hover:text-escom-700">{{ $a->titulo }}</a>
                     <span class="chip {{ $a->cupoLleno() ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-900' }}">{{ $a->cupo_ocupado }}/{{ $a->cupo_maximo }}</span>
                 </li>
             @empty
@@ -51,7 +51,7 @@
         <ul class="mt-2 divide-y divide-gray-100">
             @forelse ($borradores as $a)
                 <li class="flex items-center justify-between py-2 text-sm">
-                    <a href="{{ route('coordinacion.actividades.show', $a) }}" class="font-medium hover:text-guinda-700">{{ $a->titulo }}</a>
+                    <a href="{{ route('coordinacion.actividades.show', $a) }}" class="font-medium hover:text-escom-700">{{ $a->titulo }}</a>
                     <span class="text-gray-500">{{ $a->created_at->diffForHumans() }}</span>
                 </li>
             @empty

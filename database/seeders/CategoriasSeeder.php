@@ -14,6 +14,7 @@ class CategoriasSeeder extends Seeder
         'Literatura' => 'Círculos de lectura y talleres de escritura',
         'Artes visuales' => 'Dibujo, pintura, fotografía y exposiciones',
         'Deportes' => 'Equipos representativos, torneos y acondicionamiento',
+        'Tecnología' => 'Cursos y clubes de programación, ciberseguridad, nube y robótica',
     ];
 
     public function run(): void

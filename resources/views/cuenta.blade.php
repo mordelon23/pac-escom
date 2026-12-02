@@ -18,7 +18,7 @@
                 <div class="flex justify-between gap-4 py-2.5"><dt class="text-gray-600">{{ $etiqueta }}</dt><dd class="text-right font-medium">{{ $valor }}</dd></div>
             @endforeach
         </dl>
-        <p class="mt-4 text-xs text-gray-500">Para corregir tus datos o ejercer tus derechos ARCO, consulta el <a href="{{ route('aviso-privacidad') }}" class="underline hover:text-guinda-700">aviso de privacidad</a>.</p>
+        <p class="mt-4 text-xs text-gray-500">Para corregir tus datos o ejercer tus derechos ARCO, consulta el <a href="{{ route('aviso-privacidad') }}" class="underline hover:text-escom-700">aviso de privacidad</a>.</p>
     </section>
 
     <section class="tarjeta p-6" aria-labelledby="t-contrasena">

@@ -45,7 +45,7 @@
     </div>
     <div class="flex flex-wrap items-center gap-3 sm:col-span-2 lg:col-span-6">
         <label class="flex items-center gap-2 text-sm text-gray-700">
-            <input type="checkbox" name="disponibles" value="1" class="h-4 w-4 accent-guinda-700" @checked($filtros['disponibles'] ?? false)> Solo con lugares
+            <input type="checkbox" name="disponibles" value="1" class="h-4 w-4 accent-escom-700" @checked($filtros['disponibles'] ?? false)> Solo con lugares
         </label>
         <div class="ml-auto flex gap-2">
             @if (array_filter($filtros))<a href="{{ route('actividades.index') }}" class="btn-secundario">Limpiar</a>@endif

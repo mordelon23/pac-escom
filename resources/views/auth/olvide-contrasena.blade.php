@@ -12,5 +12,5 @@
     </div>
     <button class="btn-primario w-full">Enviar enlace</button>
 </form>
-<p class="mt-8 text-center text-sm"><a href="{{ route('login') }}" class="font-semibold text-guinda-700 hover:underline">Volver a iniciar sesión</a></p>
+<p class="mt-8 text-center text-sm"><a href="{{ route('login') }}" class="font-semibold text-escom-700 hover:underline">Volver a iniciar sesión</a></p>
 @endsection

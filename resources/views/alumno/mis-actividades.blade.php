@@ -10,7 +10,7 @@
             <article class="tarjeta flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
                 <img src="{{ $i->actividad->urlImagen() }}" alt="" class="h-24 w-full rounded-lg object-cover sm:w-40">
                 <div class="min-w-0 flex-1">
-                    <a href="{{ route('actividades.show', $i->actividad) }}" class="text-lg font-semibold hover:text-guinda-700">{{ $i->actividad->titulo }}</a>
+                    <a href="{{ route('actividades.show', $i->actividad) }}" class="text-lg font-semibold hover:text-escom-700">{{ $i->actividad->titulo }}</a>
                     <p class="text-sm text-gray-600">{{ $i->actividad->lugar }}</p>
                     <p class="mt-1 text-sm text-gray-700">
                         @foreach ($i->actividad->horarios as $h){{ $h->dia_semana->abreviatura() }} {{ $h->rango() }}@if (! $loop->last) · @endif @endforeach
@@ -28,7 +28,7 @@
             </article>
         @empty
             <div class="tarjeta p-10 text-center text-gray-600">No tienes inscripciones activas.
-                <a href="{{ route('actividades.index') }}" class="mt-3 block font-semibold text-guinda-700 hover:underline">Explorar el catálogo</a></div>
+                <a href="{{ route('actividades.index') }}" class="mt-3 block font-semibold text-escom-700 hover:underline">Explorar el catálogo</a></div>
         @endforelse
     </div>
 </section>

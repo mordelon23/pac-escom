@@ -1,10 +1,10 @@
 @extends('layouts.app', ['titulo' => $actividad->titulo])
 @section('contenido')
-<a href="{{ route('coordinacion.actividades.index') }}" class="text-sm font-medium text-guinda-700 hover:underline">← Actividades</a>
+<a href="{{ route('coordinacion.actividades.index') }}" class="text-sm font-medium text-escom-700 hover:underline">← Actividades</a>
 <div class="mt-2 flex flex-wrap items-start justify-between gap-4">
     <div>
         <div class="flex items-center gap-2">@include('partials.estado-actividad', ['estado' => $actividad->estado])
-            <span class="chip bg-guinda-100 text-guinda-800">{{ $actividad->categoria->nombre }}</span></div>
+            <span class="chip bg-escom-100 text-escom-800">{{ $actividad->categoria->nombre }}</span></div>
         <h1 class="mt-2 text-2xl font-bold sm:text-3xl">{{ $actividad->titulo }}</h1>
     </div>
     <div class="flex flex-wrap gap-2">
@@ -45,7 +45,7 @@
         <section class="tarjeta p-5">
             <div class="flex items-center justify-between gap-2">
                 <h2 class="font-semibold">Últimas sesiones de asistencia</h2>
-                <a href="{{ route('responsable.lista', $actividad) }}" class="text-sm font-medium text-guinda-700 hover:underline">Lista de asistencia completa</a>
+                <a href="{{ route('responsable.lista', $actividad) }}" class="text-sm font-medium text-escom-700 hover:underline">Lista de asistencia completa</a>
             </div>
             <ul class="mt-3 divide-y divide-gray-100 text-sm">
                 @forelse ($sesiones as $s)

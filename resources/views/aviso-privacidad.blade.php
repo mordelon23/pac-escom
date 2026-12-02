@@ -6,12 +6,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Aviso de privacidad · PAC ESCOM</title>
-    <meta name="theme-color" content="#6C1D45">
+    <meta name="theme-color" content="#006699">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-gray-50 font-sans text-gray-900 antialiased">
-<header class="bg-guinda-700 text-white">
+<header class="bg-escom-700 text-white">
     <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
         <a href="{{ url('/') }}" class="flex items-center gap-2 font-bold">
             <span class="grid h-9 w-9 place-items-center rounded-lg bg-white/15 text-sm">PAC</span> Actividades Culturales

@@ -6,9 +6,9 @@
 </div>
 
 <nav class="mt-6 flex flex-wrap gap-2" aria-label="Filtrar por estado">
-    <a href="{{ route('coordinacion.actividades.index') }}" @class(['chip px-3 py-1.5 text-sm', 'bg-guinda-700 text-white' => ! $estado, 'bg-white border border-gray-300 text-gray-700' => $estado])>Todas</a>
+    <a href="{{ route('coordinacion.actividades.index') }}" @class(['chip px-3 py-1.5 text-sm', 'bg-escom-700 text-white' => ! $estado, 'bg-white border border-gray-300 text-gray-700' => $estado])>Todas</a>
     @foreach (\App\Modulos\Actividades\Enums\EstadoActividad::cases() as $e)
-        <a href="{{ route('coordinacion.actividades.index', ['estado' => $e->value]) }}" @class(['chip px-3 py-1.5 text-sm', 'bg-guinda-700 text-white' => $estado === $e, 'bg-white border border-gray-300 text-gray-700' => $estado !== $e])>
+        <a href="{{ route('coordinacion.actividades.index', ['estado' => $e->value]) }}" @class(['chip px-3 py-1.5 text-sm', 'bg-escom-700 text-white' => $estado === $e, 'bg-white border border-gray-300 text-gray-700' => $estado !== $e])>
             {{ $e->etiqueta() }} ({{ $conteos[$e->value] ?? 0 }})</a>
     @endforeach
 </nav>
@@ -23,14 +23,14 @@
         @forelse ($actividades as $a)
             <tr class="hover:bg-gray-50">
                 <td class="px-4 py-3">
-                    <a href="{{ route('coordinacion.actividades.show', $a) }}" class="font-semibold hover:text-guinda-700">{{ $a->titulo }}</a>
+                    <a href="{{ route('coordinacion.actividades.show', $a) }}" class="font-semibold hover:text-escom-700">{{ $a->titulo }}</a>
                     <div class="text-xs text-gray-500">{{ $a->categoria->nombre }} · {{ $a->fecha_inicio->format('d/m/Y') }} – {{ $a->fecha_fin->format('d/m/Y') }}</div>
                 </td>
                 <td class="px-4 py-3 text-gray-700">{{ $a->horarios->map(fn ($h) => $h->dia_semana->abreviatura())->implode(', ') }}</td>
                 <td class="px-4 py-3 text-gray-700">{{ $a->responsable->nombreCompleto() }}</td>
                 <td class="px-4 py-3">{{ $a->cupo_ocupado }}/{{ $a->cupo_maximo }}</td>
                 <td class="px-4 py-3">@include('partials.estado-actividad', ['estado' => $a->estado])</td>
-                <td class="px-4 py-3 text-right"><a href="{{ route('coordinacion.actividades.show', $a) }}" class="font-medium text-guinda-700 hover:underline">Ver</a></td>
+                <td class="px-4 py-3 text-right"><a href="{{ route('coordinacion.actividades.show', $a) }}" class="font-medium text-escom-700 hover:underline">Ver</a></td>
             </tr>
         @empty
             <tr><td colspan="6" class="px-4 py-10 text-center text-gray-600">No hay actividades en este estado.</td></tr>

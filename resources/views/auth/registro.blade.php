@@ -41,11 +41,11 @@
         <input id="password_confirmation" name="password_confirmation" type="password" class="campo" autocomplete="new-password" required>
     </div>
     <label class="flex items-start gap-2 text-sm text-gray-700">
-        <input type="checkbox" name="aviso_privacidad" value="1" class="mt-0.5 h-4 w-4 accent-guinda-700" @checked(old('aviso_privacidad'))>
-        <span>He leído y acepto el <a href="{{ route('aviso-privacidad') }}" target="_blank" rel="noopener" class="font-medium text-guinda-700 underline">aviso de privacidad</a>. Mis datos se usarán solo para la gestión de actividades culturales.</span>
+        <input type="checkbox" name="aviso_privacidad" value="1" class="mt-0.5 h-4 w-4 accent-escom-700" @checked(old('aviso_privacidad'))>
+        <span>He leído y acepto el <a href="{{ route('aviso-privacidad') }}" target="_blank" rel="noopener" class="font-medium text-escom-700 underline">aviso de privacidad</a>. Mis datos se usarán solo para la gestión de actividades culturales.</span>
     </label>
     @error('aviso_privacidad')<p class="error">{{ $message }}</p>@enderror
     <button type="submit" class="btn-primario w-full">Crear cuenta</button>
 </form>
-<p class="mt-8 text-center text-sm text-gray-600">¿Ya tienes cuenta? <a href="{{ route('login') }}" class="font-semibold text-guinda-700 hover:underline">Inicia sesión</a></p>
+<p class="mt-8 text-center text-sm text-gray-600">¿Ya tienes cuenta? <a href="{{ route('login') }}" class="font-semibold text-escom-700 hover:underline">Inicia sesión</a></p>
 @endsection

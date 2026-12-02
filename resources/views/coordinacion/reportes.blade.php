@@ -37,7 +37,7 @@
                 <td class="px-4 py-3">{{ $r->inscritos }}/{{ $r->cupo_maximo }}</td><td class="px-4 py-3">{{ $r->ocupacion }} %</td>
                 <td class="px-4 py-3">{{ $r->sesiones }}</td><td class="px-4 py-3">{{ $r->asistencias }}</td><td class="px-4 py-3">{{ $r->manuales }}</td>
                 <td class="px-4 py-3">@if ($r->porcentaje !== null)
-                    <div class="flex items-center gap-2"><div class="h-2 w-20 rounded-full bg-gray-100"><div class="h-2 rounded-full bg-guinda-600" style="width: {{ min(100, $r->porcentaje) }}%"></div></div>{{ $r->porcentaje }} %</div>
+                    <div class="flex items-center gap-2"><div class="h-2 w-20 rounded-full bg-gray-100"><div class="h-2 rounded-full bg-escom-600" style="width: {{ min(100, $r->porcentaje) }}%"></div></div>{{ $r->porcentaje }} %</div>
                     @else <span class="text-gray-400">—</span> @endif</td></tr>
         @empty
             <tr><td colspan="7" class="px-4 py-10 text-center text-gray-600">No hay información para el periodo seleccionado.</td></tr>

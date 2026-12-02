@@ -5,26 +5,26 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
-/* Paleta institucional del PAC (la misma de la documentación) */
+/* Paleta institucional de la ESCOM: azul del escudo (#006699) */
 @theme {
     --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    --color-guinda-50: #faf3f6;
-    --color-guinda-100: #f4eef1;
-    --color-guinda-200: #e8d5df;
-    --color-guinda-300: #d3aec1;
-    --color-guinda-500: #8e2a5c;
-    --color-guinda-600: #7a2350;
-    --color-guinda-700: #6c1d45;
-    --color-guinda-800: #561637;
-    --color-guinda-900: #3d0f27;
+    --color-escom-50: #eef7fb;
+    --color-escom-100: #d9edf5;
+    --color-escom-200: #b3dbeb;
+    --color-escom-300: #80c2dc;
+    --color-escom-500: #0080b3;
+    --color-escom-600: #00739f;
+    --color-escom-700: #006699;
+    --color-escom-800: #00527a;
+    --color-escom-900: #003a57;
 }
 
 @utility btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-guinda-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-escom-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 @utility btn-primario {
-    @apply btn bg-guinda-700 text-white hover:bg-guinda-800;
+    @apply btn bg-escom-700 text-white hover:bg-escom-800;
 }
 
 @utility btn-secundario {
@@ -36,7 +36,7 @@
 }
 
 @utility campo {
-    @apply mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 shadow-sm focus:border-guinda-500 focus:outline-none focus:ring-2 focus:ring-guinda-200;
+    @apply mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 shadow-sm focus:border-escom-500 focus:outline-none focus:ring-2 focus:ring-escom-200;
 }
 
 @utility etiqueta {

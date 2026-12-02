@@ -11,7 +11,7 @@
         </div>
     @empty
         <div class="tarjeta col-span-full p-10 text-center text-gray-600">Tu agenda está vacía. Usa «Guardar en mi agenda» en cualquier actividad del catálogo.
-            <a href="{{ route('actividades.index') }}" class="mt-3 block font-semibold text-guinda-700 hover:underline">Explorar el catálogo</a></div>
+            <a href="{{ route('actividades.index') }}" class="mt-3 block font-semibold text-escom-700 hover:underline">Explorar el catálogo</a></div>
     @endforelse
 </div>
 @endsection

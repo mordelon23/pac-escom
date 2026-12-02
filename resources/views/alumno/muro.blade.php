@@ -9,7 +9,7 @@
         @forelse ($publicaciones as $p)
             <article class="tarjeta p-5">
                 <header class="flex items-center gap-3">
-                    <span class="grid h-10 w-10 place-items-center rounded-full bg-guinda-100 text-sm font-bold text-guinda-800">{{ $p->autor->iniciales() }}</span>
+                    <span class="grid h-10 w-10 place-items-center rounded-full bg-escom-100 text-sm font-bold text-escom-800">{{ $p->autor->iniciales() }}</span>
                     <div><div class="font-semibold">{{ $p->autor->nombreCompleto() }}</div>
                         <div class="text-xs text-gray-500">{{ $p->actividad->titulo }} · {{ $p->created_at->diffForHumans() }}</div></div>
                 </header>
@@ -37,7 +37,7 @@
                     <textarea id="comentario" name="contenido" rows="4" maxlength="500" class="campo" required>{{ old('contenido') }}</textarea>
                     @error('contenido')<p class="error">{{ $message }}</p>@enderror</div>
                 <div><label for="foto" class="etiqueta">Fotografía (opcional)</label>
-                    <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-guinda-100 file:px-3 file:py-2 file:font-semibold file:text-guinda-800">
+                    <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-escom-100 file:px-3 file:py-2 file:font-semibold file:text-escom-800">
                     @error('foto')<p class="error">{{ $message }}</p>@enderror</div>
                 <button class="btn-primario w-full">Publicar</button>
                 <p class="text-xs text-gray-500">La coordinación revisa cada publicación antes de mostrarla (RB16).</p>

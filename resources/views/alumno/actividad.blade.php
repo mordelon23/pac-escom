@@ -1,11 +1,11 @@
 @extends('layouts.app', ['titulo' => $actividad->titulo])
 @section('contenido')
-<a href="{{ route('actividades.index') }}" class="text-sm font-medium text-guinda-700 hover:underline">← Volver al catálogo</a>
+<a href="{{ route('actividades.index') }}" class="text-sm font-medium text-escom-700 hover:underline">← Volver al catálogo</a>
 
 <div class="mt-4 grid gap-8 lg:grid-cols-[1fr_22rem]">
     <article>
         <img src="{{ $actividad->urlImagen() }}" alt="Imagen de {{ $actividad->titulo }}" class="aspect-[16/9] w-full rounded-xl object-cover">
-        <span class="chip mt-6 bg-guinda-100 text-guinda-800">{{ $actividad->categoria->nombre }}</span>
+        <span class="chip mt-6 bg-escom-100 text-escom-800">{{ $actividad->categoria->nombre }}</span>
         <h1 class="mt-2 text-2xl font-bold sm:text-3xl">{{ $actividad->titulo }}</h1>
         <p class="mt-4 whitespace-pre-line leading-relaxed text-gray-700">{{ $actividad->descripcion }}</p>
 
