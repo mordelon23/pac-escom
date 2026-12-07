@@ -51,6 +51,9 @@ Route::middleware(['auth', 'cuenta.activa'])->group(function () {
     Route::view('/ayuda', 'ayuda')->name('ayuda');
     Route::get('/mi-cuenta', [CuentaController::class, 'show'])->name('cuenta');
     Route::put('/mi-cuenta/contrasena', [CuentaController::class, 'actualizarContrasena'])->middleware('throttle:10,1')->name('cuenta.contrasena');
+    Route::put('/mi-cuenta/correo', [CuentaController::class, 'solicitarCambioCorreo'])->middleware('throttle:5,1')->name('cuenta.correo');
+    Route::get('/mi-cuenta/correo/confirmar/{usuario}', [CuentaController::class, 'confirmarCambioCorreo'])
+        ->middleware(['signed', 'throttle:10,1'])->name('cuenta.correo.confirmar');
 
     /* ---------- Alumno ---------- */
     Route::middleware('rol:alumno')->group(function () {

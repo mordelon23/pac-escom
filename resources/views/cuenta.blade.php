@@ -21,6 +21,34 @@
         <p class="mt-4 text-xs text-gray-500">Para corregir tus datos o ejercer tus derechos ARCO, consulta el <a href="{{ route('aviso-privacidad') }}" class="underline hover:text-escom-700">aviso de privacidad</a>.</p>
     </section>
 
+    <section class="tarjeta p-6 lg:order-last" aria-labelledby="t-correo">
+        <h2 id="t-correo" class="font-semibold">Cambiar correo</h2>
+        <p class="mt-1 text-sm text-gray-600">Te enviaremos un enlace al correo nuevo; el cambio se aplica hasta que lo confirmes.
+            Usa un correo institucional {{ $u->esAlumno() ? '@alumno.ipn.mx' : '@ipn.mx' }}.</p>
+        @if (session('enlace_demo'))
+            <div class="mt-3 rounded-lg border border-dashed border-escom-300 bg-escom-50 p-3 text-xs text-gray-700">
+                <strong>Modo de desarrollo:</strong> el correo se escribió en <code>storage/logs/laravel.log</code>.
+                <a href="{{ session('enlace_demo') }}" class="font-semibold text-escom-700 underline">Abrir el enlace de confirmación</a>
+            </div>
+        @endif
+        <form method="POST" action="{{ route('cuenta.correo') }}" class="mt-4 space-y-4" novalidate>
+            @csrf
+            @method('PUT')
+            <div>
+                <label for="correo_nuevo" class="etiqueta">Correo nuevo</label>
+                <input id="correo_nuevo" name="correo_nuevo" type="email" class="campo" autocomplete="email" required
+                       value="{{ old('correo_nuevo') }}" placeholder="{{ $u->esAlumno() ? 'usuario@alumno.ipn.mx' : 'usuario@ipn.mx' }}">
+                @error('correo_nuevo', 'correo')<p class="error">{{ $message }}</p>@enderror
+            </div>
+            <div>
+                <label for="actual_correo" class="etiqueta">Contraseña actual</label>
+                <input id="actual_correo" name="actual_correo" type="password" class="campo" autocomplete="current-password" required>
+                @error('actual_correo', 'correo')<p class="error">{{ $message }}</p>@enderror
+            </div>
+            <button class="btn-primario">Enviar enlace de confirmación</button>
+        </form>
+    </section>
+
     <section class="tarjeta p-6" aria-labelledby="t-contrasena">
         <h2 id="t-contrasena" class="font-semibold">Cambiar contraseña</h2>
         <form method="POST" action="{{ route('cuenta.contrasena') }}" class="mt-4 space-y-4" novalidate>

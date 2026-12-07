@@ -16,6 +16,7 @@ use App\Modulos\Identidad\Modelos\Usuario;
 use App\Modulos\Inscripciones\Acciones\InscribirAlumno;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -74,8 +75,8 @@ class DemoSeeder extends Seeder
         ];
 
         foreach ($actividades as $k => [$categoria, $titulo, $desc, $lugar, $cupo, $resp, $horarios]) {
-            // La mitad ya está en curso; la otra mitad inicia la próxima semana (permite probar la cancelación, RB9)
-            $inicio = $k % 2 === 0 ? now()->startOfWeek() : now()->next('Monday');
+            // La mitad está en curso desde hace dos semanas (con historial de asistencia); la otra mitad inicia la próxima semana (permite probar la cancelación, RB9)
+            $inicio = $k % 2 === 0 ? now()->startOfWeek()->subWeeks(2) : now()->next('Monday');
             $a = Actividad::firstOrCreate(['titulo' => $titulo], [
                 'categoria_id' => $cat[$categoria], 'responsable_id' => $resp->id, 'creada_por' => $coord->id,
                 'descripcion' => $desc, 'lugar' => $lugar, 'fecha_inicio' => $inicio, 'fecha_fin' => $fin,
@@ -114,6 +115,21 @@ class DemoSeeder extends Seeder
 
         $this->sesionesPasadas();
         $this->publicacionesMuro($alumnos);
+
+        // Actividad del periodo anterior: muestra el cierre automático (D-12) y el historial «Concluida» de los alumnos
+        $pasada = Actividad::firstOrCreate(['titulo' => 'Torneo de ajedrez de otoño'], [
+            'categoria_id' => $cat['Deportes'], 'responsable_id' => $resp1->id, 'creada_por' => $coord->id,
+            'descripcion' => 'Torneo por sistema suizo del periodo anterior.', 'lugar' => 'Sala de usos múltiples',
+            'fecha_inicio' => today()->subMonths(3), 'fecha_fin' => today()->subWeeks(2), 'cupo_maximo' => 16,
+            'imagen_ruta' => $this->imagenDemo('Deportes', 'Torneo de ajedrez de otoño'), 'estado' => EstadoActividad::PUBLICADA,
+        ]);
+        if ($pasada->horarios()->doesntExist()) {
+            $pasada->horarios()->create(['dia_semana' => 5, 'hora_inicio' => '12:00', 'hora_fin' => '14:00']);
+            foreach ($alumnos->take(10) as $alumno) {
+                $pasada->inscripciones()->create(['usuario_id' => $alumno->id, 'estado' => 'ACTIVA', 'fecha_inscripcion' => today()->subMonths(3)]);
+            }
+        }
+        Artisan::call('pac:finalizar');
     }
 
     /** Sesiones de las dos semanas anteriores con asistencias (QR y algunas manuales), para reportes. */

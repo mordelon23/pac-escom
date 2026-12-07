@@ -1,7 +1,7 @@
 @extends('layouts.app', ['titulo' => 'Mis actividades'])
 @section('contenido')
 <h1 class="text-2xl font-bold sm:text-3xl">Mis actividades</h1>
-<p class="mt-1 text-gray-600">{{ $activas->count() }} de 5 inscripciones activas.</p>
+<p class="mt-1 text-gray-600">{{ $activas->count() }} de {{ config('pac.reglas.max_inscripciones_activas') }} inscripciones activas.</p>
 
 <section class="mt-6" aria-labelledby="activas">
     <h2 id="activas" class="sr-only">Inscripciones activas</h2>
