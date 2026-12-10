@@ -47,9 +47,9 @@
                 @endif
             @elseif ($actividad->cupoLleno())
                 <button class="btn-primario w-full" disabled>Cupo lleno</button>
-            @elseif ($activas >= 5)
+            @elseif ($activas >= config('pac.reglas.max_inscripciones_activas'))
                 <button class="btn-primario w-full" disabled>Inscribirme</button>
-                <p class="mt-2 text-xs text-gray-600">Ya tienes 5 inscripciones activas, el máximo permitido.</p>
+                <p class="mt-2 text-xs text-gray-600">Ya tienes {{ config('pac.reglas.max_inscripciones_activas') }} inscripciones activas, el máximo permitido (RB6).</p>
             @else
                 <form method="POST" action="{{ route('inscripciones.store', $actividad) }}"
                       data-confirmar="¿Confirmas tu inscripción a «{{ $actividad->titulo }}»?">

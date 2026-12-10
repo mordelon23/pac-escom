@@ -1,7 +1,7 @@
 @extends('layouts.app', ['titulo' => 'Inicio'])
 @section('contenido')
 <h1 class="text-2xl font-bold sm:text-3xl">Hola, {{ auth()->user()->nombre }}</h1>
-<p class="mt-1 text-gray-600">Tienes {{ $activas->count() }} de 5 inscripciones activas.</p>
+<p class="mt-1 text-gray-600">Tienes {{ $activas->count() }} de {{ config('pac.reglas.max_inscripciones_activas') }} inscripciones activas.</p>
 
 <div class="mt-8 grid gap-6 lg:grid-cols-3">
     <section class="lg:col-span-2" aria-labelledby="proximas">
